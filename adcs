@@ -172,3 +172,16 @@ jq -r '
       (."Certificate Authorities" | tostring) ]
   | @tsv
 ' 20261120_Certipy.json
+
+
+# Users NOT marked as "cannot be delegated"
+LDAPTLS_REQCERT=never ldapsearch -x -H ldaps://<DC_IP>:636 \
+  -D 'youruser@B.DEV' -w 'yourpass' \
+  -b 'DC=B,DC=DEV' \
+  "(&(objectClass=user)(!(userAccountControl:1.2.840.113556.1.4.803:=1048576))(adminCount=1))" \
+  sAMAccountName
+
+LDAPTLS_REQCERT=never ldapsearch -x -H ldaps://<DC_IP>:636 \
+  -D 'youruser@B.DEV' -w 'yourpass' \
+  -b 'DC=B,DC=DEV' \
+  "(sAMAccountName=Administrator)" userAccountControl memberOf
