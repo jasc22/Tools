@@ -209,7 +209,8 @@ for ($i = 0; $i -lt $TotalChunks; $i++) {
     if ($DelayMs -gt 0) { Start-Sleep -Milliseconds $DelayMs }
 
     if (($i % 10) -eq 0 -or $i -eq ($TotalChunks - 1)) {
-        Write-Progress -Id 1 -Activity "DNS exfil test ($Session)" -Status ('chunk {0} / {1}' -f ($i + 1), $TotalChunks) -PercentComplete ([int)((($i + 1) / $TotalChunks) * 100))
+        $pct = [int]((($i + 1) / $TotalChunks) * 100)
+        Write-Progress -Id 1 -Activity "DNS exfil test ($Session)" -Status ('chunk {0} / {1}' -f ($i + 1), $TotalChunks) -PercentComplete $pct
     }
 }
 Write-Progress -Id 1 -Activity "DNS exfil test ($Session)" -Completed
